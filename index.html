@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTU ESP1 — Unit 10: Marketing | Flashcards & Gap-Fills</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-semibold border border-red-200 mb-2">
+            <span>FTU Business Studies</span>
+            <span>•</span>
+            <span>Unit 10: Marketing</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Marketing Exam Prep
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Active-recall flashcards &amp; no-word-bank gap-fills based on your 40 lecture slides.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+          <div class="text-center">
+            <div id="stat-mastered" class="text-lg font-bold text-emerald-600">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mastered</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-total" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Terms</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-quiz-score" class="text-lg font-bold text-indigo-600">0%</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Gap-Fill</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+        <button type="button" data-tab="flashcards" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">
+          Flashcards
+        </button>
+        <button type="button" data-tab="gapfills" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Gap-Fills (No Word Bank)
+        </button>
+        <button type="button" data-tab="shortanswer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Short-Answer Questions
+        </button>
+        <button type="button" data-tab="glossary" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Key Terms List
+        </button>
+      </nav>
+    </header>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="space-y-4">
+      <!-- Controls -->
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Topic</label>
+          <select id="fc-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Topics</option>
+          </select>
+          <button type="button" id="fc-unmastered-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Unmastered Only: Off
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="fc-direction-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+            Front: Definition → Back: Term
+          </button>
+          <button type="button" id="fc-shuffle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="flex items-center justify-between text-xs font-medium text-slate-500 px-1">
+        <span id="fc-counter">Card 1 of 1</span>
+        <span>Click card or press <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded">Space</kbd> to flip</span>
+      </div>
+
+      <!-- Card Container -->
+      <div class="perspective-1000">
+        <div id="fc-card" tabindex="0" role="button" aria-label="Flip flashcard" class="preserve-3d relative w-full min-h-[280px] sm:min-h-[310px] cursor-pointer focus:outline-none">
+          <!-- Front -->
+          <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-front-topic" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Topic</span>
+              <span id="fc-front-status" class="px-2.5 py-1 rounded-md text-xs font-semibold"></span>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <div id="fc-front-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Definition / Clue</div>
+              <p id="fc-front-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed"></p>
+            </div>
+            <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+          </div>
+
+          <!-- Back -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-back-topic" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold">Topic</span>
+              <span class="text-xs text-slate-400">Answer</span>
+            </div>
+            <div class="my-auto py-3 text-center space-y-3">
+              <div id="fc-back-main" class="text-2xl sm:text-3xl font-bold text-amber-300 tracking-tight"></div>
+              <p id="fc-back-sub" class="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto"></p>
+              <div id="fc-back-example" class="text-xs text-slate-400 italic max-w-xl mx-auto"></div>
+            </div>
+            <div class="text-center text-xs text-slate-400">Vietnamese: <span id="fc-back-vi" class="text-slate-200 font-medium"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state for unmastered filter -->
+      <div id="fc-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+        <p class="text-base font-semibold text-slate-800">All cards in this topic are marked Mastered!</p>
+        <p class="text-sm text-slate-500 mt-1">Turn off "Unmastered Only" or switch to another topic to keep practicing.</p>
+      </div>
+
+      <!-- Navigation & Mastery Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-prev-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            ← Prev
+          </button>
+          <button type="button" id="fc-next-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            Next →
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-mark-review" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition-colors">
+            Need Review
+          </button>
+          <button type="button" id="fc-mark-mastered" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+            Got It ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAP-FILLS VIEW -->
+    <section id="view-gapfills" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="gf-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Set</label>
+          <select id="gf-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (36)</option>
+            <option value="exam15">Exam Simulation (15 Random)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Correct: <span id="gf-correct-count">0</span></span>
+          <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">Wrong: <span id="gf-wrong-count">0</span></span>
+          <button type="button" id="gf-reset-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="gf-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span id="gf-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+          <span id="gf-progress">Question 1 of 36</span>
+        </div>
+
+        <p id="gf-sentence" class="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed"></p>
+
+        <div id="gf-hint-box" class="hidden text-sm font-mono bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-3.5 py-2"></div>
+
+        <form id="gf-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="gf-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type the exact key term (no word bank)..."
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button type="submit" id="gf-submit-btn" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Check
+          </button>
+          <button type="button" id="gf-hint-btn" class="px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Hint
+          </button>
+        </form>
+
+        <!-- Feedback -->
+        <div id="gf-feedback" class="hidden rounded-xl p-4 text-sm space-y-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="gf-prev-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            ← Previous
+          </button>
+          <button type="button" id="gf-next-btn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary Card when finished -->
+      <div id="gf-summary" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Set Completed!</h2>
+        <p id="gf-summary-text" class="text-sm text-slate-600"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" id="gf-retry-wrong-btn" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors">
+            Retry Wrong Answers
+          </button>
+          <button type="button" id="gf-restart-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Practice Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT-ANSWER VIEW -->
+    <section id="view-shortanswer" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="sa-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter</label>
+          <select id="sa-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (20)</option>
+            <option value="stopcheck">Stop &amp; Check Only (15)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">Practiced: <span id="sa-practiced-count">0</span> / <span id="sa-total-count">20</span></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            <span id="sa-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+            <span id="sa-source-badge" class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200">Stop &amp; Check</span>
+          </div>
+          <span id="sa-progress" class="text-slate-500">Question 1 of 20</span>
+        </div>
+
+        <div>
+          <h2 id="sa-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          <p class="text-xs text-slate-500 mt-1.5">FTU Exam Target: Write <strong>4–6 clear sentences</strong> using accurate Unit 10 key terms.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+            <label for="sa-textarea">Your Answer</label>
+            <span id="sa-length-counter">0 sentences • 0 words</span>
+          </div>
+          <textarea
+            id="sa-textarea"
+            rows="6"
+            placeholder="Write your 4–6 sentence answer here before checking feedback and the model answer..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sa-submit-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Check &amp; Get Revision Tips
+            </button>
+            <button type="button" id="sa-clear-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+              Clear
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sa-prev-btn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+              ← Prev
+            </button>
+            <button type="button" id="sa-next-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- Revision Feedback -->
+        <div id="sa-feedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Revision Feedback</h3>
+            <span id="sa-score-badge" class="px-2.5 py-1 rounded-md text-xs font-bold"></span>
+          </div>
+          <p id="sa-length-feedback" class="text-sm text-slate-700"></p>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Key Concepts Coverage</div>
+            <div id="sa-concepts-list" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="sa-revision-tip" class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3"></div>
+          <div class="pt-1">
+            <button type="button" id="sa-show-model-btn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+              Show Model Answer (4–6 sentences)
+            </button>
+          </div>
+        </div>
+
+        <!-- Model Answer -->
+        <div id="sa-model-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider">Suggested Model Answer</h3>
+            <span id="sa-model-meta" class="text-xs font-semibold text-emerald-700"></span>
+          </div>
+          <p id="sa-model-text" class="text-sm sm:text-base text-emerald-950 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY VIEW -->
+    <section id="view-glossary" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input
+          id="gl-search"
+          type="search"
+          placeholder="Search key terms or definitions..."
+          class="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <select id="gl-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div id="gl-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const TERMS = [
+      // Market vs Marketing
+      { id: 'market', topic: 'Market vs. Marketing', term: 'market', def: 'A group of actual or potential buyers of a product or service who have a need or desire and are willing and able to purchase it; the ecosystem where buyers and sellers interact.', example: 'The market for smartphones or luxury cars.', vi: 'Thị trường' },
+      { id: 'marketing', topic: 'Market vs. Marketing', term: 'marketing', def: 'The management process of identifying, anticipating, and satisfying customer needs profitably by creating, communicating, and delivering value.', example: 'Launching an ad campaign, conducting market research, offering loyalty programs.', vi: 'Marketing / Tiếp thị' },
+      { id: 'exchange-process', topic: 'Market vs. Marketing', term: 'exchange process', def: 'According to Kotler (1980), the process through which marketing satisfies human needs and wants.', example: 'Buyers pay money to receive goods/services from sellers.', vi: 'Quá trình trao đổi' },
+      { id: 'organizational-goodwill', topic: 'Market vs. Marketing', term: 'organizational goodwill', def: 'A marketing objective that portrays the product and the company’s positive image in front of customers.', example: 'Building trust and a favorable brand reputation.', vi: 'Thiện cảm / Uy tín tổ chức' },
+      { id: 'time-place-utility', topic: 'Market vs. Marketing', term: 'time and place utility', def: 'Making sure that a product or service is available to the consumer whenever and wherever they need it.', example: '24/7 convenience stores or fast online delivery.', vi: 'Tiện ích về thời gian và địa điểm' },
+      { id: 'sales-volume', topic: 'Market vs. Marketing', term: 'sales volume', def: 'The quantity of a product or service sold, which marketing aims to increase in order to generate revenue.', example: 'Selling 10,000 units per quarter.', vi: 'Sản lượng bán ra' },
+      { id: 'market-share', topic: 'Market vs. Marketing', term: 'market share', def: 'The proportion or percentage of total market sales captured by a particular company or product.', example: 'Apple holding a major share of the smartphone market.', vi: 'Thị phần' },
+      { id: 'market-research', topic: 'Market vs. Marketing', term: 'market research', def: 'The study of a potential market and consumer feedback to discover and translate consumer needs into products.', example: 'Surveying customers before developing a new product.', vi: 'Nghiên cứu thị trường' },
+
+      // STP & Segmentation
+      { id: 'stp', topic: 'STP & Segmentation', term: 'STP', def: 'The strategic foundation of marketing standing for Segmentation, Targeting, and Positioning.', example: 'Dividing coffee drinkers, picking students, positioning as a study cafe.', vi: 'Phân khúc - Chọn mục tiêu - Định vị' },
+      { id: 'market-segmentation', topic: 'STP & Segmentation', term: 'market segmentation', def: 'The process of dividing the total market into smaller groups of customers with shared characteristics, needs, or behaviors.', example: 'Splitting consumers by age, income, region, or lifestyle.', vi: 'Phân khúc thị trường (quá trình)' },
+      { id: 'market-segment', topic: 'STP & Segmentation', term: 'market segment', def: 'The result of segmentation: a group of customers with specific needs who share one or more similar characteristics.', example: 'Teenagers who buy budget smartphones.', vi: 'Phân khúc thị trường (kết quả/nhóm)' },
+      { id: 'targeting', topic: 'STP & Segmentation', term: 'targeting', def: 'Evaluating the attractiveness of each market segment and selecting one or more segments to enter (deciding who your ideal customer is).', example: 'Choosing students who need a quiet place to study.', vi: 'Lựa chọn thị trường mục tiêu' },
+      { id: 'target-market', topic: 'STP & Segmentation', term: 'target market', def: 'The specific market segment that a business focuses on for a specific product or marketing campaign.', example: 'Health- and fitness-conscious users for the Apple Watch.', vi: 'Thị trường mục tiêu' },
+      { id: 'positioning', topic: 'STP & Segmentation', term: 'positioning', def: 'Creating a clear, distinctive, and desirable image of a product in the minds of target consumers, relative to competitors.', example: 'Volvo positioned itself as the safest car.', vi: 'Định vị sản phẩm' },
+      { id: 'geographic-segmentation', topic: 'STP & Segmentation', term: 'geographic segmentation', def: 'Dividing a market based on location such as country, city, or region (e.g., urban vs. rural, dry/wet areas).', example: 'Selling winter coats in northern regions.', vi: 'Phân khúc theo địa lý' },
+      { id: 'demographic-segmentation', topic: 'STP & Segmentation', term: 'demographic segmentation', def: 'Dividing a market based on age, gender, income/social group, or occupation.', example: 'Income groups A, B, C1, C2, D, E.', vi: 'Phân khúc theo nhân khẩu học' },
+      { id: 'psychographic-segmentation', topic: 'STP & Segmentation', term: 'psychographic segmentation', def: 'Dividing a market based on lifestyle, personality, or values.', example: 'Single vs. married with children, or eco-conscious consumers.', vi: 'Phân khúc theo tâm lý học' },
+      { id: 'behavioral-segmentation', topic: 'STP & Segmentation', term: 'behavioral segmentation', def: 'Dividing a market based on buying habits, brand loyalty, usage rate, or domestic vs. business use.', example: 'Heavy users vs. occasional buyers.', vi: 'Phân khúc theo hành vi' },
+      { id: 'price-discrimination', topic: 'STP & Segmentation', term: 'price discrimination', def: 'Charging different prices to different consumer groups (an advantage of market segmentation) to increase revenue and profits.', example: 'Student discounts vs. standard adult tickets.', vi: 'Phân biệt giá' },
+      { id: 'economies-of-scale', topic: 'STP & Segmentation', term: 'economies of scale', def: 'Cost advantages from large-scale production/marketing that may not be fully exploited when serving many separate segments.', example: 'Higher promotional costs when making separate ads for each segment.', vi: 'Lợi thế kinh tế theo quy mô' },
+
+      // Marketing Mix (4Ps & 7Ps)
+      { id: 'marketing-mix', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'marketing mix', def: 'Often referred to as the "4Ps", a framework of controllable elements (Product, Price, Place, Promotion) used to influence consumers’ buying decisions.', example: 'Coordinating product features, pricing, outlets, and ads.', vi: 'Marketing hỗn hợp (4Ps)' },
+      { id: 'product', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'product', def: 'The actual goods or services a company offers to meet customer needs and wants, including design, features, quality, branding, and packaging.', example: 'A smartphone’s camera quality, battery life, and warranty.', vi: 'Sản phẩm' },
+      { id: 'price', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'price', def: 'The amount of money customers must pay to acquire a product, involving cost of production, competitors’ prices, and perceived value.', example: 'Using cost-plus, penetration, or skimming pricing.', vi: 'Giá cả' },
+      { id: 'place', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'place', def: 'Also known as distribution; activities and processes that make a product available to customers at the right location and time.', example: 'Selling through retail stores, wholesalers, and online marketplaces.', vi: 'Phân phối / Địa điểm' },
+      { id: 'promotion', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'promotion', def: 'Communication strategies used to make customers aware of a product’s features and benefits and persuade them to buy it.', example: 'Advertising, PR, sales promotion, personal selling, direct marketing.', vi: 'Xúc tiến / Chiêu thị' },
+      { id: 'people', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'people', def: 'One of the 3 extra Ps for services: all human actors who influence the buyer’s perceptions (in services, the staff are the product).', example: 'Friendly and knowledgeable hotel staff.', vi: 'Con người (trong 7Ps)' },
+      { id: 'process', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'process', def: 'One of the 3 extra Ps for services: the procedures, mechanisms, and flow of activities by which a service is delivered.', example: 'A fast and easy online booking process.', vi: 'Quy trình (trong 7Ps)' },
+      { id: 'physical-evidence', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'physical evidence', def: 'One of the 3 extra Ps for services: the environment in which the service is delivered and any tangible components facilitating performance.', example: 'The clean and modern interior of a bank branch.', vi: 'Bằng chứng vật lý / Cơ sở vật chất (7Ps)' },
+      { id: 'packaging', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'packaging', def: 'A product element that protects the product, provides information, and serves as a marketing tool.', example: 'Holiday-themed packaging to boost seasonal demand.', vi: 'Bao bì' },
+      { id: 'product-line', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'product line', def: 'Variations of a product offered by a company to cater to different market segments.', example: 'Kinh Do offering both common and premium mooncake varieties.', vi: 'Dòng sản phẩm' },
+      { id: 'psychological-pricing', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'psychological pricing', def: 'Pricing techniques that create a perception of value in the customer’s mind.', example: 'Pricing an item at $9.99 instead of $10.00.', vi: 'Định giá tâm lý' },
+      { id: 'discounts-allowances', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'discounts and allowances', def: 'Price reductions offered to customers, such as seasonal discounts, bulk purchase discounts, or promotional allowances.', example: 'Wholesale discounts for bulk mooncake buyers.', vi: 'Chiết khấu và giảm giá' },
+      { id: 'payment-terms', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'payment terms', def: 'Conditions under which the price can be paid, including credit terms, installment plans, or leasing options.', example: '0% installment plans for electronics.', vi: 'Điều khoản thanh toán' },
+      { id: 'distribution-channels', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'distribution channels', def: 'The pathways through which a product reaches the customer, such as direct sales, retailers, wholesalers, or online platforms.', example: 'Selling through department stores and Amazon.', vi: 'Kênh phân phối' },
+      { id: 'market-coverage', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'market coverage', def: 'The extent to which a product is available in different locations, ranging from intensive to selective to exclusive.', example: 'Intensive coverage for soft drinks; exclusive for luxury watches.', vi: 'Độ phủ thị trường' },
+      { id: 'inventory-management', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'inventory management', def: 'Ensuring that the right amount of product is available to meet customer demand without overstocking.', example: 'Strategic warehouses ensuring quick delivery.', vi: 'Quản trị hàng tồn kho' },
+      { id: 'advertising', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'advertising', def: 'Paid promotional messages delivered through various media channels such as TV, radio, online ads, and print.', example: 'Coca-Cola TV commercials.', vi: 'Quảng cáo' },
+      { id: 'sales-promotion', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'sales promotion', def: 'Short-term incentives to encourage purchases, such as discounts, coupons, contests, or free samples.', example: 'Lucky draws, gifts, or limited-time coupons.', vi: 'Khuyến mãi (kích cầu ngắn hạn)' },
+      { id: 'public-relations', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'public relations', def: 'Activities aimed at building a positive image and managing public perceptions, like press releases, events, and community involvement.', example: 'Hosting a charity event or press conference.', vi: 'Quan hệ công chúng (PR)' },
+      { id: 'personal-selling', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'personal selling', def: 'Direct interaction between sales representatives and potential customers to persuade them to purchase.', example: 'In-store sales consultants demonstrating a product.', vi: 'Bán hàng cá nhân' },
+      { id: 'direct-marketing', topic: 'Marketing Mix (4Ps & 7Ps)', term: 'direct marketing', def: 'Communicating directly with targeted customers through mail, email, or SMS.', example: 'Sending personalized promotional emails to subscribers.', vi: 'Marketing trực tiếp' },
+
+      // Product Life Cycle
+      { id: 'plc', topic: 'Product Life Cycle', term: 'product life cycle', def: 'The stages a product passes through over time: product development, introduction, growth, maturity (saturation), and decline.', example: 'Tracking sales and profits of a phone model from launch to withdrawal.', vi: 'Vòng đời sản phẩm (PLC)' },
+      { id: 'introduction-stage', topic: 'Product Life Cycle', term: 'introduction stage', def: 'The stage when a new product is launched after development and testing; sales are low and informative advertising is high.', example: 'Apple investing heavily in awareness when launching the first iPhone.', vi: 'Giai đoạn giới thiệu' },
+      { id: 'growth-stage', topic: 'Product Life Cycle', term: 'growth stage', def: 'The stage where a well-received product sees rising sales, repeat purchases, and growing outlet coverage before growth slows.', example: 'Expanding distribution and building brand loyalty.', vi: 'Giai đoạn tăng trưởng' },
+      { id: 'maturity-stage', topic: 'Product Life Cycle', term: 'maturity stage', def: 'Also called saturation; the stage where sales fail to grow but do not decline significantly, and extension strategies are often used.', example: 'Coca-Cola or global mobile phone sales plateauing.', vi: 'Giai đoạn bão hòa / chín muồi' },
+      { id: 'decline-stage', topic: 'Product Life Cycle', term: 'decline stage', def: 'The phase where sales decline steadily because the product is obsolete or replaced by competitors, until it is withdrawn.', example: 'Eliminating unprofitable outlets and lowering prices to clear inventory.', vi: 'Giai đoạn suy thoái' },
+      { id: 'saturation', topic: 'Product Life Cycle', term: 'saturation', def: 'A state in the maturity stage caused by most consumers having already bought the particular product they want.', example: 'Most people already own a smartphone, only buying when replacing.', vi: 'Sự bão hòa thị trường' },
+      { id: 'extension-strategy', topic: 'Product Life Cycle', term: 'extension strategy', def: 'Actions taken during maturity (e.g., new models, colours, accessories) to extend a product’s lifespan and delay decline.', example: 'Releasing a new color edition or upgraded accessories.', vi: 'Chiến lược kéo dài vòng đời sản phẩm' },
+
+      // Branding & Pricing Strategies
+      { id: 'brand-name', topic: 'Branding & Pricing', term: 'brand name', def: 'The unique name of a product that distinguishes it from other brands and gives it an identity of its own.', example: 'Coca-Cola, Nike, Nissan.', vi: 'Tên thương hiệu' },
+      { id: 'brand-loyalty', topic: 'Branding & Pricing', term: 'brand loyalty', def: 'When customers keep buying a particular brand instead of a competitor’s brand.', example: 'A customer consistently buying Adidas shoes instead of Nike.', vi: 'Lòng trung thành thương hiệu' },
+      { id: 'brand-image', topic: 'Branding & Pricing', term: 'brand image', def: 'The image or identity given to a product that makes it different from competitors’ brands.', example: 'Coca-Cola associated with being trendy and having fun.', vi: 'Hình ảnh thương hiệu' },
+      { id: 'penetration-pricing', topic: 'Branding & Pricing', term: 'penetration pricing', def: 'Setting a low initial price (lower than competitors) to enter a competitive market and gain market share quickly.', example: 'A new streaming service offering a low introductory subscription.', vi: 'Định giá thâm nhập' },
+      { id: 'price-skimming', topic: 'Branding & Pricing', term: 'price skimming', def: 'Also called market skimming; setting a high initial price for a new product to capture early adopters, maximize short-run profits, and create an exclusive image.', example: 'A new gaming console or iPhone priced at a premium initially.', vi: 'Định giá hớt váng' },
+      { id: 'early-adopters', topic: 'Branding & Pricing', term: 'early adopters', def: 'Enthusiast customers willing to pay a high initial price for a new, innovative product right after launch.', example: 'Tech enthusiasts buying newly released software or gadgets.', vi: 'Người dùng tiên phong' },
+
+      // Market Positions
+      { id: 'market-leader', topic: 'Market Positions', term: 'market leader', def: 'The company with the largest market share in an industry, setting industry standards with strong brand recognition and extensive distribution.', example: 'Apple in smartphones; Coca-Cola in soft drinks.', vi: 'Người dẫn đầu thị trường' },
+      { id: 'market-challenger', topic: 'Market Positions', term: 'market challenger', def: 'A company that actively seeks to increase its market share and challenge the market leader using aggressive marketing and competitive pricing.', example: 'Samsung challenging Apple; PepsiCo challenging Coca-Cola.', vi: 'Người thách thức thị trường' },
+      { id: 'market-follower', topic: 'Market Positions', term: 'market follower', def: 'A company that observes and imitates the strategies of the market leader without seeking to directly challenge them.', example: 'LG imitating leader features at a lower cost.', vi: 'Người theo sau thị trường' },
+      { id: 'market-nicher', topic: 'Market Positions', term: 'market nicher', def: 'A company that focuses on a specific, narrow, often underserved market segment with specialized products and strong customer relationships.', example: 'Tesla in EVs early on, or Toms Shoes with its "One for One" model.', vi: 'Người lấp khe hở thị trường' }
+    ];
+
+    const GAP_FILLS = [
+      { topic: 'Market vs. Marketing', sentence: 'A ________ encompasses all individuals or organizations who have a need or desire for a specific product or service and are willing and able to purchase it.', answers: ['market'] },
+      { topic: 'Market vs. Marketing', sentence: 'According to Kotler (1980), marketing is a human activity directed at satisfying needs and wants through the ________.', answers: ['exchange process'] },
+      { topic: 'Market vs. Marketing', sentence: 'One objective of marketing is building ________, which portrays the product and the company’s positive image in front of customers.', answers: ['organizational goodwill', 'goodwill'] },
+      { topic: 'Market vs. Marketing', sentence: 'Creating ________ makes sure that a product or service is available to the consumer whenever and wherever they need it.', answers: ['time and place utility'] },
+      { topic: 'Market vs. Marketing', sentence: 'Marketing starts with the study of the potential market through ________ before developing products and capturing market share.', answers: ['market research'] },
+      { topic: 'STP & Segmentation', sentence: 'The strategic foundation of marketing is the ________ process, which stands for Segmentation, Targeting, and Positioning.', answers: ['stp'] },
+      { topic: 'STP & Segmentation', sentence: 'The difference between ________ and a market segment is that the former is the process, whereas the latter is the result.', answers: ['market segmentation', 'segmentation'] },
+      { topic: 'STP & Segmentation', sentence: 'A ________ is a group of customers with specific needs who share one or more similar characteristics.', answers: ['market segment'] },
+      { topic: 'STP & Segmentation', sentence: '________ involves evaluating the attractiveness of each market segment and selecting one or more segments to enter.', answers: ['targeting'] },
+      { topic: 'STP & Segmentation', sentence: 'The ________ is the specific market segment that a business is focusing on for a specific product or marketing campaign.', answers: ['target market'] },
+      { topic: 'STP & Segmentation', sentence: '________ means creating a clear, distinctive, and desirable image of your product in the minds of target consumers, relative to competitors.', answers: ['positioning'] },
+      { topic: 'STP & Segmentation', sentence: 'Dividing a market by age, gender, income, or occupation is known as ________ segmentation.', answers: ['demographic'] },
+      { topic: 'STP & Segmentation', sentence: 'Dividing a market by lifestyle, personality, and values is known as ________ segmentation.', answers: ['psychographic'] },
+      { topic: 'STP & Segmentation', sentence: 'Dividing a market by buying habits, brand loyalty, and usage rate is known as ________ segmentation.', answers: ['behavioral', 'behavioural'] },
+      { topic: 'STP & Segmentation', sentence: 'An advantage of market segmentation is ________ between consumer groups, which can be used to increase revenue and profits.', answers: ['price discrimination'] },
+      { topic: 'STP & Segmentation', sentence: 'A disadvantage of targeting many different segments with separate ads is that marketing ________ may not be fully exploited.', answers: ['economies of scale'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'The ________, often referred to as the "4Ps", consists of Product, Price, Place, and Promotion.', answers: ['marketing mix'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'In the extended 7Ps for services, ________ refers to all human actors who influence the buyer’s perceptions—in services, the staff are the product.', answers: ['people'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'In the 7Ps for services, ________ refers to the procedures, mechanisms, and flow of activities by which the service is delivered.', answers: ['process'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'In the 7Ps for services, ________ refers to the environment in which the service is delivered, such as the clean interior of a bank branch.', answers: ['physical evidence'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'Pricing something at $9.99 instead of $10.00 is an example of ________.', answers: ['psychological pricing'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'Credit terms, installment plans, and leasing options are examples of ________ under Price.', answers: ['payment terms'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: '________ refers to the extent to which a product is available in different locations, ranging from intensive to selective to exclusive.', answers: ['market coverage'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: '________ ensures that the right amount of product is available to meet demand without overstocking.', answers: ['inventory management'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'Short-term incentives to encourage purchases—such as discounts, coupons, contests, or free samples—are called ________.', answers: ['sales promotion', 'sales promotions'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'Activities aimed at building a positive image through press releases, events, and community involvement are called ________.', answers: ['public relations', 'pr'] },
+      { topic: 'Marketing Mix (4Ps & 7Ps)', sentence: 'Direct interaction between sales representatives and potential customers to persuade them to purchase is called ________.', answers: ['personal selling'] },
+      { topic: 'Product Life Cycle', sentence: 'During the ________ stage, a product has just been launched after development and testing, and sales are often quite low.', answers: ['introduction', 'introduction stage'] },
+      { topic: 'Product Life Cycle', sentence: 'At the ________ stage, sales fail to grow, but they do not decline significantly either.', answers: ['maturity', 'maturity stage', 'saturation'] },
+      { topic: 'Product Life Cycle', sentence: 'The ________ of the consumer durables market is caused by most consumers having already bought the particular product they want.', answers: ['saturation'] },
+      { topic: 'Product Life Cycle', sentence: 'Adding new models, colours, or accessories during maturity is part of an ________ to keep the product from declining.', answers: ['extension strategy'] },
+      { topic: 'Branding & Pricing', sentence: 'When customers keep buying a particular brand instead of a competitor’s brand, it is called ________.', answers: ['brand loyalty'] },
+      { topic: 'Branding & Pricing', sentence: '________ is a strategy of setting a low price to enter a competitive market and gain market share quickly.', answers: ['penetration pricing'] },
+      { topic: 'Branding & Pricing', sentence: '________ involves setting a high initial price for a new product to capture early adopters and maximize short-run profits.', answers: ['price skimming', 'market skimming', 'skimming pricing'] },
+      { topic: 'Market Positions', sentence: 'A ________ is a company that actively seeks to increase its market share by attacking and challenging the market leader.', answers: ['market challenger', 'challenger'] },
+      { topic: 'Market Positions', sentence: 'A ________ focuses on a specific, narrow, often underserved market segment with specialized products and strong customer relationships.', answers: ['market nicher', 'nicher'] }
+    ];
+
+    // State
+    let activeTab = 'flashcards';
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('ftu_u10_mastered') || '[]');
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (e) {}
+
+    let fcTopic = 'all';
+    let fcUnmasteredOnly = false;
+    let fcDefFirst = true;
+    let fcDeck = [...TERMS];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    let gfPool = [...GAP_FILLS];
+    let gfIndex = 0;
+    let gfCorrect = 0;
+    let gfWrong = 0;
+    let gfWrongItems = [];
+    let gfCheckedCurrent = false;
+
+    const topics = [...new Set(TERMS.map(t => t.topic))];
+
+    // Populate selects
+    const fcSelect = document.getElementById('fc-topic-filter');
+    const glSelect = document.getElementById('gl-topic-filter');
+    topics.forEach(tp => {
+      const opt1 = document.createElement('option');
+      opt1.value = tp; opt1.textContent = tp;
+      fcSelect.appendChild(opt1);
+
+      const opt2 = document.createElement('option');
+      opt2.value = tp; opt2.textContent = tp;
+      glSelect.appendChild(opt2);
+    });
+
+    function saveMastered() {
+      try {
+        localStorage.setItem('ftu_u10_mastered', JSON.stringify([...masteredIds]));
+      } catch (e) {}
+    }
+
+    function updateStats() {
+      document.getElementById('stat-mastered').textContent = masteredIds.size;
+      document.getElementById('stat-total').textContent = TERMS.length;
+      const attempted = gfCorrect + gfWrong;
+      const pct = attempted > 0 ? Math.round((gfCorrect / attempted) * 100) : 0;
+      document.getElementById('stat-quiz-score').textContent = pct + '%';
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isActive = b.dataset.tab === activeTab;
+          b.className = isActive
+            ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white'
+            : 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        document.getElementById('view-flashcards').classList.toggle('hidden', activeTab !== 'flashcards');
+        document.getElementById('view-gapfills').classList.toggle('hidden', activeTab !== 'gapfills');
+        document.getElementById('view-shortanswer').classList.toggle('hidden', activeTab !== 'shortanswer');
+        document.getElementById('view-glossary').classList.toggle('hidden', activeTab !== 'glossary');
+      });
+    });
+
+    // Flashcard logic
+    function rebuildDeck() {
+      fcDeck = TERMS.filter(t => {
+        const topicOk = fcTopic === 'all' || t.topic === fcTopic;
+        const mastOk = !fcUnmasteredOnly || !masteredIds.has(t.id);
+        return topicOk && mastOk;
+      });
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      fcFlipped = false;
+      renderCard();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('fc-card');
+      const emptyEl = document.getElementById('fc-empty');
+      cardEl.classList.remove('rotate-y-180');
+      fcFlipped = false;
+
+      if (fcDeck.length === 0) {
+        cardEl.parentElement.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('fc-counter').textContent = '0 cards';
+        return;
+      }
+
+      cardEl.parentElement.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      const item = fcDeck[fcIndex];
+      const isMastered = masteredIds.has(item.id);
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-front-topic').textContent = item.topic;
+      document.getElementById('fc-back-topic').textContent = item.topic;
+
+      const statusEl = document.getElementById('fc-front-status');
+      if (isMastered) {
+        statusEl.textContent = 'Mastered ✓';
+        statusEl.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        statusEl.textContent = 'To Review';
+        statusEl.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+      }
+
+      if (fcDefFirst) {
+        document.getElementById('fc-front-label').textContent = 'Definition / Clue';
+        document.getElementById('fc-front-text').textContent = item.def;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = '';
+      } else {
+        document.getElementById('fc-front-label').textContent = 'Key Term';
+        document.getElementById('fc-front-text').textContent = item.term;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = item.def;
+      }
+      document.getElementById('fc-back-example').textContent = 'Example: ' + item.example;
+      document.getElementById('fc-back-vi').textContent = item.vi;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    document.getElementById('fc-card').addEventListener('click', flipCard);
+    document.addEventListener('keydown', (e) => {
+      if (activeTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.add(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      if (fcUnmasteredOnly) {
+        rebuildDeck();
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderCard();
+      }
+    });
+
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.delete(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    fcSelect.addEventListener('change', (e) => {
+      fcTopic = e.target.value;
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-unmastered-toggle').addEventListener('click', (e) => {
+      fcUnmasteredOnly = !fcUnmasteredOnly;
+      e.target.textContent = `Unmastered Only: ${fcUnmasteredOnly ? 'On' : 'Off'}`;
+      e.target.className = fcUnmasteredOnly
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors';
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-direction-btn').addEventListener('click', (e) => {
+      fcDefFirst = !fcDefFirst;
+      e.target.textContent = fcDefFirst ? 'Front: Definition → Back: Term' : 'Front: Term → Back: Definition';
+      renderCard();
+    });
+
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderCard();
+    });
+
+    // Gap-fill logic
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?;:'"()]/g, '');
+    }
+
+    function startGapFillSet(mode) {
+      let pool = [...GAP_FILLS];
+      if (mode === 'exam15') {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        pool = pool.slice(0, 15);
+      }
+      gfPool = pool;
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+      updateStats();
+    }
+
+    function renderGapFill() {
+      const q = gfPool[gfIndex];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-topic-badge').textContent = q.topic;
+      document.getElementById('gf-progress').textContent = `Question ${gfIndex + 1} of ${gfPool.length}`;
+      document.getElementById('gf-sentence').textContent = q.sentence;
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+
+      const input = document.getElementById('gf-input');
+      input.value = '';
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById('gf-hint-box').classList.add('hidden');
+      document.getElementById('gf-feedback').classList.add('hidden');
+      document.getElementById('gf-submit-btn').disabled = false;
+      document.getElementById('gf-prev-btn').disabled = gfIndex === 0;
+      document.getElementById('gf-next-btn').textContent = gfIndex === gfPool.length - 1 ? 'Finish Set →' : 'Next Question →';
+    }
+
+    document.getElementById('gf-hint-btn').addEventListener('click', () => {
+      const primary = gfPool[gfIndex].answers[0];
+      const masked = primary.split(' ').map(w => w[0] + ' ' + '_ '.repeat(Math.max(0, w.length - 1)).trim()).join('   ');
+      const box = document.getElementById('gf-hint-box');
+      box.textContent = `Hint (${primary.split(' ').length} word${primary.split(' ').length > 1 ? 's' : ''}): ${masked}`;
+      box.classList.remove('hidden');
+    });
+
+    document.getElementById('gf-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gfCheckedCurrent) {
+        goNextGapFill();
+        return;
+      }
+      const userVal = normalize(document.getElementById('gf-input').value);
+      if (!userVal) return;
+
+      const q = gfPool[gfIndex];
+      const isRight = q.answers.some(ans => normalize(ans) === userVal);
+      gfCheckedCurrent = true;
+      document.getElementById('gf-input').disabled = true;
+      document.getElementById('gf-submit-btn').disabled = true;
+
+      const fb = document.getElementById('gf-feedback');
+      fb.classList.remove('hidden');
+      if (isRight) {
+        gfCorrect++;
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<div class="font-bold">Correct! ✓</div><div>Accepted key term: <span class="font-semibold">${q.answers[0]}</span></div>`;
+      } else {
+        gfWrong++;
+        if (!gfWrongItems.includes(q)) gfWrongItems.push(q);
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<div class="font-bold">Not quite ✗</div><div>Exact key term: <span class="font-semibold underline">${q.answers[0]}</span></div>`;
+      }
+
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+      updateStats();
+    });
+
+    function goNextGapFill() {
+      if (gfIndex < gfPool.length - 1) {
+        gfIndex++;
+        renderGapFill();
+      } else {
+        document.getElementById('gf-card').classList.add('hidden');
+        document.getElementById('gf-summary').classList.remove('hidden');
+        const total = gfCorrect + gfWrong;
+        const pct = total > 0 ? Math.round((gfCorrect / total) * 100) : 0;
+        document.getElementById('gf-summary-text').textContent = `You answered ${gfCorrect} out of ${total} checked questions correctly (${pct}%).`;
+        document.getElementById('gf-retry-wrong-btn').classList.toggle('hidden', gfWrongItems.length === 0);
+      }
+    }
+
+    document.getElementById('gf-next-btn').addEventListener('click', goNextGapFill);
+    document.getElementById('gf-prev-btn').addEventListener('click', () => {
+      if (gfIndex > 0) {
+        gfIndex--;
+        renderGapFill();
+      }
+    });
+
+    document.getElementById('gf-topic-filter').addEventListener('change', (e) => startGapFillSet(e.target.value));
+    document.getElementById('gf-reset-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-restart-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-retry-wrong-btn').addEventListener('click', () => {
+      if (gfWrongItems.length === 0) return;
+      gfPool = [...gfWrongItems];
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+    });
+
+    // Glossary logic
+    function renderGlossary() {
+      const q = document.getElementById('gl-search').value.toLowerCase().trim();
+      const tp = document.getElementById('gl-topic-filter').value;
+      const listEl = document.getElementById('gl-list');
+      const filtered = TERMS.filter(t => {
+        const tpOk = tp === 'all' || t.topic === tp;
+        const qOk = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || t.vi.toLowerCase().includes(q);
+        return tpOk && qOk;
+      });
+      listEl.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">${t.term}</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.topic}</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${t.def}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="italic truncate max-w-[70%]">Ex: ${t.example}</span>
+            <span class="font-medium text-indigo-700">${t.vi}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('gl-search').addEventListener('input', renderGlossary);
+    document.getElementById('gl-topic-filter').addEventListener('change', renderGlossary);
+
+    const SHORT_ANSWERS = [
+      {
+        id: 'sa-1',
+        topic: 'Market vs. Marketing',
+        source: 'Stop & Check (Slide 10)',
+        isStopCheck: true,
+        question: 'According to the core definition, is marketing more about persuading customers to buy what you have, or about creating what they need? Explain your answer.',
+        concepts: [
+          { label: 'Creating what customers need', keywords: ['creat', 'need'] },
+          { label: 'Discovering/understanding needs via research', keywords: ['discover', 'understand', 'research', 'identify'] },
+          { label: 'Product sells itself / fits needs', keywords: ['satisf', 'sell', 'fit'] },
+          { label: 'Contrast with pure persuasion', keywords: ['persuad', 'pre-existing', 'already have'] }
+        ],
+        model: 'Modern marketing is primarily about creating what customers need rather than simply persuading them to buy an existing product. The process begins with discovering and understanding consumer needs and desires through market research. Businesses then translate those insights into products and services that directly solve customer problems. When a product is designed around genuine customer needs, it delivers real value and almost sells itself. In contrast, relying only on persuasion to push pre-existing products is a short-term approach that rarely builds lasting customer relationships.'
+      },
+      {
+        id: 'sa-2',
+        topic: 'STP & Segmentation',
+        source: 'Stop & Check (Slide 21)',
+        isStopCheck: true,
+        question: 'Scenario: You are opening a new coffee shop near your university. Decide on your Segment, Target, and Positioning (STP).',
+        concepts: [
+          { label: 'Segmentation basis (e.g., lifestyle/demographic)', keywords: ['segment', 'lifestyle', 'demographic', 'age', 'student', 'habit'] },
+          { label: 'Target market selection', keywords: ['target', 'quiet', 'study', 'university'] },
+          { label: 'Positioning statement/value', keywords: ['position', 'image', 'cafe', 'wi-fi', 'outlet', 'quiet'] }
+        ],
+        model: 'To apply the STP framework for a new coffee shop near the university, I would first segment the local market by lifestyle and usage habits, such as socializers, grab-and-go commuters, and students seeking a workspace. Next, I would target university students who need a quiet, comfortable place to study, do group projects, or prepare for exams. For positioning, I would establish the shop as "The Ultimate Study Cafe" in the minds of target customers. To support this positioning, the cafe would offer fast Wi-Fi, abundant power outlets, quiet study zones, and affordable student pricing. This clear focus differentiates the shop from noisy, mainstream coffee chains.'
+      },
+      {
+        id: 'sa-3',
+        topic: 'Product Life Cycle',
+        source: 'Stop & Check (Slide 39)',
+        isStopCheck: true,
+        question: 'Using the Product Life Cycle, explain why a company might use a "Price Skimming" strategy in the Introduction stage but switch to a more competitive pricing strategy in the Maturity stage.',
+        concepts: [
+          { label: 'Introduction: limited competition', keywords: ['introduction', 'limited competition', 'new', 'innovative', 'few competitors'] },
+          { label: 'Skimming: high price / early adopters / recoup R&D', keywords: ['skimming', 'high', 'early adopter', 'recoup', 'r&d', 'profit'] },
+          { label: 'Maturity: many competitors / saturation', keywords: ['maturity', 'competitor', 'saturat', 'rival'] },
+          { label: 'Competitive pricing to defend market share', keywords: ['lower', 'competitive', 'market share', 'defend', 'retain'] }
+        ],
+        model: 'In the introduction stage, a new and innovative product typically faces limited competition and has few close substitutes on the market. Therefore, a company can adopt price skimming by setting a high initial price to target early adopters who are willing to pay a premium. This helps maximize short-run profits and quickly recoup high research and development costs. However, by the maturity stage, many competitors have entered the market and sales growth begins to plateau. To defend its market share and retain price-sensitive customers, the company must switch to a more competitive pricing strategy by lowering prices to match or beat rivals.'
+      },
+      {
+        id: 'sa-4',
+        topic: 'Market vs. Marketing',
+        source: 'Stop & Check (Slide 40)',
+        isStopCheck: true,
+        question: 'How does understanding the market influence a company’s marketing strategy?',
+        concepts: [
+          { label: 'Identify target audience & needs/wants', keywords: ['target', 'audience', 'need', 'want', 'customer'] },
+          { label: 'Analyze competitive landscape', keywords: ['competit', 'rival', 'landscape'] },
+          { label: 'Guide 4Ps (campaigns, pricing, distribution)', keywords: ['campaign', 'pric', 'distribut', 'product', 'promot', '4ps'] }
+        ],
+        model: 'Understanding the market is the starting point for building an effective marketing strategy because it reveals who the actual and potential buyers are. Through market research, a company can identify its target audience’s specific needs, wants, and purchasing power. It also helps the business assess the competitive landscape and spot unmet market gaps. With these insights, managers can design tailored products, set appropriate prices, select the right distribution channels, and craft persuasive promotional campaigns. Ultimately, deep market understanding reduces wasted resources and improves customer satisfaction.'
+      },
+      {
+        id: 'sa-5',
+        topic: 'Marketing Mix (4Ps & 7Ps)',
+        source: 'Stop & Check (Slide 40)',
+        isStopCheck: true,
+        question: 'Explain the importance of the marketing mix in achieving marketing objectives.',
+        concepts: [
+          { label: 'Framework of controllable 4Ps', keywords: ['framework', 'controllable', '4ps', 'product', 'price', 'place', 'promotion'] },
+          { label: 'Influence buying decisions / reach target market', keywords: ['influence', 'buying', 'target market', 'reach'] },
+          { label: 'Achieve objectives (awareness, sales, profit)', keywords: ['awareness', 'sales', 'profit', 'satisfaction', 'loyalty'] }
+        ],
+        model: 'The marketing mix—comprising Product, Price, Place, and Promotion—provides a structured framework for companies to control and coordinate their tactical marketing activities. Because these four elements are controllable, businesses can adjust them to influence consumers’ buying decisions. By developing the right product, setting a competitive price, ensuring convenient distribution, and communicating value effectively, firms can reach their target market more efficiently. A well-aligned marketing mix helps build brand awareness, drive sales volume, and create time and place utility. As a result, it directly supports core marketing objectives such as customer satisfaction and long-term profitability.'
+      },
+      {
+        id: 'sa-6',
+        topic: 'STP & Segmentation',
+        source: 'Stop & Check (Slide 40)',
+        isStopCheck: true,
+        question: 'What are the benefits of market segmentation for businesses?',
+        concepts: [
+          { label: 'Define target market & tailor products/messages', keywords: ['tailor', 'target', 'specific', 'design'] },
+          { label: 'Identify market gaps', keywords: ['gap', 'untargeted', 'opportunity'] },
+          { label: 'Avoid wasting money / higher effectiveness', keywords: ['wast', 'effective', 'conversion', 'focus'] },
+          { label: 'Small firms specialize / price discrimination', keywords: ['specialize', 'small firm', 'price discrimination', 'satisfaction'] }
+        ],
+        model: 'Market segmentation allows businesses to define their target markets precisely rather than relying on a one-size-fits-all strategy. By tailoring products and marketing messages to specific consumer groups, companies achieve higher conversion rates and stronger customer satisfaction. Segmentation also helps firms identify underserved market gaps that can be profitably exploited. Furthermore, it prevents businesses from wasting promotional budgets on consumer groups who have no intention of buying the product. Small firms can specialize in one or two segments, while larger firms can even use price discrimination to increase revenue and profits.'
+      },
+      {
+        id: 'sa-7',
+        topic: 'Product Life Cycle',
+        source: 'Stop & Check (Slide 40)',
+        isStopCheck: true,
+        question: 'How can a company use the product life cycle to its advantage?',
+        concepts: [
+          { label: 'Adjust marketing mix across stages', keywords: ['adjust', 'stage', 'strategy', 'marketing mix'] },
+          { label: 'Maximize profits / extend lifespan', keywords: ['profit', 'extend', 'lifespan', 'extension'] },
+          { label: 'Stage-specific focus (e.g., growth vs maturity)', keywords: ['introduction', 'growth', 'maturity', 'decline'] }
+        ],
+        model: 'By tracking where a product sits in the product life cycle, a company can proactively adjust its marketing mix to maximize profits and extend the product’s lifespan. During the introduction stage, the firm can focus on informative advertising to build awareness, while in the growth stage it can expand distribution outlets and strengthen brand loyalty. As the product reaches maturity and sales plateau, managers can introduce extension strategies—such as new models, colors, or accessories—or emphasize competitive pricing to defend market share. Finally, recognizing the decline stage early allows the company to eliminate unprofitable outlets, clear inventory, and prepare replacement products before losses mount.'
+      },
+      {
+        id: 'sa-8',
+        topic: 'Branding & Pricing',
+        source: 'Stop & Check (Slide 41)',
+        isStopCheck: true,
+        question: 'When would a penetration pricing strategy be most appropriate?',
+        concepts: [
+          { label: 'Low initial price', keywords: ['low', 'lower'] },
+          { label: 'Gain market share quickly / mass market', keywords: ['market share', 'quickly', 'mass'] },
+          { label: 'Highly competitive market or new product', keywords: ['competitive', 'new product', 'enter'] },
+          { label: 'Increase price later during growth', keywords: ['increase', 'growth', 'profit margin'] }
+        ],
+        model: 'A penetration pricing strategy is most appropriate when a company introduces a new product into a highly competitive market where substitutes already exist. By setting an initial price lower than competitors’ prices, the business can attract a large number of price-sensitive customers and gain market share quickly. This approach is especially effective when the firm aims for mass marketing and wants to build a strong user base rapidly. Once the product gains a large market share and customer loyalty during the growth stage, the company can gradually raise prices to improve its profit margin.'
+      },
+      {
+        id: 'sa-9',
+        topic: 'Market vs. Marketing',
+        source: 'Stop & Check (Slide 41)',
+        isStopCheck: true,
+        question: 'What is the difference between a market and marketing?',
+        concepts: [
+          { label: 'Market = buyers & sellers / ecosystem / exchange', keywords: ['buyer', 'seller', 'ecosystem', 'group', 'interact'] },
+          { label: 'Marketing = process/activities of promoting, selling, satisfying needs', keywords: ['process', 'activit', 'promot', 'sell', 'satisfy', 'deliver'] },
+          { label: 'Scope & role contrast (arena vs facilitator)', keywords: ['broader', 'function', 'facilitator', 'driver'] }
+        ],
+        model: 'A market is a broader concept referring to the group of actual or potential buyers of a product, as well as the overall ecosystem where buyers and sellers interact to exchange goods and services. Its primary mechanism is balancing demand and supply to facilitate economic transactions. In contrast, marketing is a specific business function and management process within the market. It encompasses activities such as market research, product development, pricing, distribution, and promotion to identify and satisfy customer needs profitably. In short, the market is the arena where exchange happens, while marketing acts as the facilitator and driver of business growth within that market.'
+      },
+      {
+        id: 'sa-10',
+        topic: 'Product Life Cycle',
+        source: 'Stop & Check (Slide 41)',
+        isStopCheck: true,
+        question: 'Describe the introduction stage of the product life cycle with an example.',
+        concepts: [
+          { label: 'Just launched after development & testing', keywords: ['launch', 'development', 'test'] },
+          { label: 'Low sales & high marketing costs', keywords: ['low', 'sales', 'cost', 'informative'] },
+          { label: 'Restricted outlets / skimming or penetration price', keywords: ['outlet', 'skimming', 'penetration', 'awareness'] },
+          { label: 'Concrete example (e.g., first iPhone)', keywords: ['iphone', 'apple', 'example', 'for example'] }
+        ],
+        model: 'The introduction stage begins when a new product is officially launched onto the market after research, development, and testing. During this phase, sales volume is typically quite low and grows slowly because consumers are not yet familiar with the offering. Companies incur high marketing costs, relying heavily on informative advertising to build awareness and attract early adopters, while distributing through restricted outlets. Depending on the strategy, pricing may be high (price skimming) or low (penetration pricing). For example, when Apple launched the first iPhone, it invested heavily in promotional campaigns to educate consumers and generate excitement among early adopters.'
+      },
+      {
+        id: 'sa-11',
+        topic: 'Market Positions',
+        source: 'Stop & Check (Slide 41)',
+        isStopCheck: true,
+        question: 'What are the main characteristics of a market leader?',
+        concepts: [
+          { label: 'Largest market share', keywords: ['largest', 'market share'] },
+          { label: 'Strong brand recognition & extensive distribution', keywords: ['brand recognition', 'distribution', 'resources'] },
+          { label: 'Sets industry standards / economies of scale / innovation', keywords: ['standard', 'economies of scale', 'innovat', 'defend'] },
+          { label: 'Example (e.g., Apple or Coca-Cola)', keywords: ['apple', 'coca-cola', 'example', 'for example'] }
+        ],
+        model: 'A market leader is the company that holds the largest market share in a particular industry. It typically enjoys strong brand recognition, extensive distribution networks, and significant financial resources. Because of its scale, a market leader benefits from economies of scale and often sets industry standards for pricing, quality, and innovation. Its primary strategic focus is defending its dominant market share through continuous product innovation and brand building. Classic examples include Apple in the smartphone industry and Coca-Cola in the global soft drink market.'
+      },
+      {
+        id: 'sa-12',
+        topic: 'Market Positions',
+        source: 'Stop & Check (Slide 42)',
+        isStopCheck: true,
+        question: 'What are the advantages of being a market nicher?',
+        concepts: [
+          { label: 'Reduced/avoid direct competition', keywords: ['reduced competition', 'less competition', 'avoid', 'narrow'] },
+          { label: 'Specialized expertise & tailored products', keywords: ['specializ', 'unique', 'tailor', 'specific'] },
+          { label: 'Strong customer loyalty & relationships', keywords: ['loyalty', 'relationship'] },
+          { label: 'Command premium prices / high margins', keywords: ['premium', 'price', 'margin', 'profit'] }
+        ],
+        model: 'Being a market nicher offers several strategic advantages because the company focuses on a specific, narrow, and often underserved market segment. By targeting a specialized niche, the firm avoids direct head-to-head competition with large market leaders. This focus allows the business to develop deep specialized expertise and offer tailored products that precisely meet unique customer needs. Consequently, market nichers often build very strong customer relationships and high brand loyalty. Because their offerings are specialized, they can also command premium prices and achieve healthy profit margins.'
+      },
+      {
+        id: 'sa-13',
+        topic: 'Branding & Pricing',
+        source: 'Stop & Check (Slide 42)',
+        isStopCheck: true,
+        question: 'Explain the concept of skimming pricing with an example.',
+        concepts: [
+          { label: 'High initial price for a new product', keywords: ['high', 'initial', 'new product'] },
+          { label: 'Target early adopters / maximize short-run profits / exclusive image', keywords: ['early adopter', 'profit', 'exclusive', 'recoup'] },
+          { label: 'Gradually lower price over time', keywords: ['lower', 'reduc', 'over time', 'later'] },
+          { label: 'Example (e.g., iPhone, gaming console, software)', keywords: ['iphone', 'apple', 'console', 'software', 'example'] }
+        ],
+        model: 'Price skimming (or market skimming) is a pricing strategy in which a company sets a high initial price for a new, innovative product when competition is limited. The goal is to capture early adopters, create an exclusive brand image, and maximize short-run profits to recoup development costs. As competitors enter the market and early-adopter demand is satisfied, the company gradually lowers the price to attract a broader, more price-sensitive audience. For example, Apple often prices new iPhone models at a premium upon launch before reducing prices on older models over time.'
+      },
+      {
+        id: 'sa-14',
+        topic: 'Market Positions',
+        source: 'Stop & Check (Slide 42)',
+        isStopCheck: true,
+        question: 'What is the difference between a market follower and a market nicher?',
+        concepts: [
+          { label: 'Follower: imitates market leader / avoids direct competition', keywords: ['imitat', 'mimic', 'follow', 'leader'] },
+          { label: 'Follower: lower prices / fewer risks / less R&D', keywords: ['lower price', 'risk', 'less', 'cost'] },
+          { label: 'Nicher: targets narrow/underserved segment', keywords: ['narrow', 'underserved', 'niche', 'specific'] },
+          { label: 'Nicher: specialized products & strong loyalty', keywords: ['specializ', 'loyalty', 'relationship', 'unique'] }
+        ],
+        model: 'A market follower observes and imitates the products and strategies of the market leader rather than challenging it directly. By copying proven ideas, a follower takes fewer risks, invests less in research and development, and often competes by offering imitative products at lower prices. In contrast, a market nicher targets a specific, narrow, and often underserved segment of the market. Instead of imitating the leader’s mainstream offerings, a nicher creates specialized products tailored to unique customer needs. This allows the nicher to build strong customer loyalty and avoid direct competition.'
+      },
+      {
+        id: 'sa-15',
+        topic: 'Market Positions',
+        source: 'Stop & Check (Slide 42)',
+        isStopCheck: true,
+        question: 'Give an example of a company that acts as a market challenger and describe its strategy.',
+        concepts: [
+          { label: 'Valid example (e.g., PepsiCo, Samsung, Wendy’s)', keywords: ['pepsi', 'samsung', 'wendy', 'example'] },
+          { label: 'Goal: increase market share & challenge leader', keywords: ['market share', 'challeng', 'attack', 'leader'] },
+          { label: 'Tactics: aggressive marketing, competitive pricing, differentiation', keywords: ['aggressive', 'pricing', 'differentiation', 'innovat', 'campaign'] }
+        ],
+        model: 'A classic example of a market challenger is Samsung in the global smartphone market, which actively challenges Apple’s leadership (another strong example is PepsiCo challenging Coca-Cola). Rather than accepting second place, a market challenger aggressively seeks to expand its market share by directly attacking the market leader. Samsung executes this strategy through heavy investment in product differentiation and innovation, such as foldable screens and diverse camera features. It also combines aggressive marketing campaigns with competitive pricing across multiple product tiers to win over customers from the leader.'
+      },
+      {
+        id: 'sa-16',
+        topic: 'Market vs. Marketing',
+        source: 'Unit 10 Coverage (Slide 9–11)',
+        isStopCheck: false,
+        question: 'Describe the four stages of marketing as an ongoing process.',
+        concepts: [
+          { label: '1. Discovering & translating consumer needs', keywords: ['discover', 'translat', 'need', 'research'] },
+          { label: '2. Creating demand (promotion & pricing)', keywords: ['creat', 'demand', 'promot', 'pric'] },
+          { label: '3. Serving consumer demand (distribution/logistics)', keywords: ['serv', 'distribut', 'channel', 'logistics'] },
+          { label: '4. Expanding the market despite competition', keywords: ['expand', 'new market', 'diversif', 'competition'] }
+        ],
+        model: 'Marketing is an ongoing four-stage process that begins with discovering and translating consumer needs into products and services through market research, planning, and production. Second, the company creates demand for these offerings using strategic promotion and pricing to attract and persuade buyers. Third, it serves consumer demand by managing logistics, inventory, and physical distribution channels so products are available at the right place and time. Finally, the business focuses on expanding the market even in the face of keen competition by entering new markets, diversifying product offerings, and strengthening customer relationships.'
+      },
+      {
+        id: 'sa-17',
+        topic: 'STP & Segmentation',
+        source: 'Unit 10 Coverage (Slide 16 & 19)',
+        isStopCheck: false,
+        question: 'Explain the four main bases for market segmentation and mention two key disadvantages of segmentation.',
+        concepts: [
+          { label: 'Geographic & Demographic', keywords: ['geographic', 'demographic'] },
+          { label: 'Psychographic & Behavioral', keywords: ['psychographic', 'behavioral', 'behavioural'] },
+          { label: 'High R&D, production, or promotional costs', keywords: ['cost', 'high', 'research', 'promotional', 'inventory'] },
+          { label: 'Loss of economies of scale / over-specialization risk', keywords: ['economies of scale', 'specializ', 'habit'] }
+        ],
+        model: 'Businesses typically segment consumer markets using four main bases: geographic (country, city, urban vs. rural), demographic (age, gender, income, occupation), psychographic (lifestyle, personality, values), and behavioral (buying habits, brand loyalty, usage rate). While segmentation helps target customers accurately, it also carries notable disadvantages. First, R&D, production, inventory holding, and promotional costs can be much higher when developing product variations and separate campaigns for different segments, meaning marketing economies of scale may not be fully exploited. Second, excessive specialization in one or two small segments can leave a firm vulnerable if consumers in those segments suddenly change their purchasing habits.'
+      },
+      {
+        id: 'sa-18',
+        topic: 'Marketing Mix (4Ps & 7Ps)',
+        source: 'Unit 10 Coverage (Slide 24)',
+        isStopCheck: false,
+        question: 'Why are the 4Ps extended to the 7Ps for services? Explain the three additional Ps with examples.',
+        concepts: [
+          { label: '4Ps designed for physical goods; services need 3 extra Ps', keywords: ['physical', 'service', '7ps', '4ps'] },
+          { label: 'People (staff interacting with buyers)', keywords: ['people', 'staff', 'human'] },
+          { label: 'Process (procedures/flow of service delivery)', keywords: ['process', 'procedure', 'flow'] },
+          { label: 'Physical Evidence (environment & tangible cues)', keywords: ['physical evidence', 'environment', 'tangible', 'interior'] }
+        ],
+        model: 'The traditional 4Ps were designed for physical goods, whereas today many businesses are service-based and require three additional elements—People, Process, and Physical Evidence—to manage service quality. People refers to all human actors who shape buyer perceptions, such as friendly and knowledgeable hotel staff, because in services the staff are effectively the product. Process covers the procedures and flow of activities used to deliver the service, such as a fast and easy online booking system. Physical Evidence is the environment and tangible cues facilitating service performance, like the clean, modern interior of a bank branch.'
+      },
+      {
+        id: 'sa-19',
+        topic: 'Marketing Mix (4Ps & 7Ps)',
+        source: 'Unit 10 Coverage (Slide 26–27)',
+        isStopCheck: false,
+        question: 'Compare at least four promotional tools that businesses use in the Promotion element of the marketing mix.',
+        concepts: [
+          { label: 'Advertising (paid media)', keywords: ['advertising', 'paid', 'tv', 'media'] },
+          { label: 'Sales promotion (short-term incentives)', keywords: ['sales promotion', 'discount', 'coupon', 'sample', 'incentive'] },
+          { label: 'Public relations / PR (positive image)', keywords: ['public relations', 'pr', 'image', 'press'] },
+          { label: 'Personal selling or Direct marketing', keywords: ['personal selling', 'direct marketing', 'sales rep', 'email'] }
+        ],
+        model: 'Within the Promotion element, businesses combine several communication tools to inform and persuade customers. Advertising uses paid messages across mass or online media—such as TV commercials and social media ads—to build broad brand awareness. Sales promotion relies on short-term incentives like discounts, coupons, or free samples to trigger immediate purchases. In contrast, public relations (PR) focuses on building a positive long-term company image through press releases, events, and community involvement. Finally, personal selling involves direct interaction between sales representatives and buyers, while direct marketing reaches targeted customers directly via email, mail, or SMS.'
+      },
+      {
+        id: 'sa-20',
+        topic: 'Product Life Cycle',
+        source: 'Unit 10 Coverage (Slide 30–32)',
+        isStopCheck: false,
+        question: 'Compare how a company manages its marketing mix during the Growth stage versus the Decline stage of the Product Life Cycle.',
+        concepts: [
+          { label: 'Growth: product improvements, expanding outlets, loyalty/branding', keywords: ['growth', 'improvement', 'outlet', 'loyalty', 'rising'] },
+          { label: 'Growth: rising prices if penetration worked', keywords: ['penetration', 'rising price'] },
+          { label: 'Decline: lower prices to clear inventory / withdraw product', keywords: ['decline', 'lower', 'inventory', 'withdraw'] },
+          { label: 'Decline: limit advertising & eliminate unprofitable outlets', keywords: ['limit', 'unprofitable', 'eliminat'] }
+        ],
+        model: 'During the growth stage, a company focuses on capitalizing on rising demand by making product improvements, expanding into a growing number of distribution outlets, and using branding to encourage repeat purchases and customer loyalty. If an initial penetration pricing strategy succeeded, the firm may even begin raising prices to boost margins. In contrast, during the decline stage, sales fall steadily as the product becomes obsolete or replaced by rivals. At this point, the business lowers prices to sell off remaining inventory, limits advertising solely to informing buyers of price cuts, eliminates unprofitable outlets, and slowly withdraws the product while preparing new replacements.'
+      }
+    ];
+
+    let saFilter = 'all';
+    let saPool = [...SHORT_ANSWERS];
+    let saIndex = 0;
+    let saDrafts = {};
+    let saChecked = new Set();
+    try {
+      const savedSa = JSON.parse(localStorage.getItem('ftu_u10_sa_checked') || '[]');
+      if (Array.isArray(savedSa)) saChecked = new Set(savedSa);
+    } catch (e) {}
+
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      const parts = cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean);
+      return parts.length;
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateSaCounter() {
+      const txt = document.getElementById('sa-textarea').value;
+      const sCount = countSentences(txt);
+      const wCount = countWords(txt);
+      document.getElementById('sa-length-counter').textContent = `${sCount} sentence${sCount === 1 ? '' : 's'} • ${wCount} word${wCount === 1 ? '' : 's'}`;
+    }
+
+    function renderShortAnswer() {
+      const item = saPool[saIndex];
+      document.getElementById('sa-topic-badge').textContent = item.topic;
+      document.getElementById('sa-source-badge').textContent = item.source;
+      document.getElementById('sa-progress').textContent = `Question ${saIndex + 1} of ${saPool.length}`;
+      document.getElementById('sa-question').textContent = item.question;
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+      document.getElementById('sa-total-count').textContent = SHORT_ANSWERS.length;
+
+      const ta = document.getElementById('sa-textarea');
+      ta.value = saDrafts[item.id] || '';
+      updateSaCounter();
+
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+      document.getElementById('sa-prev-btn').disabled = saIndex === 0;
+      document.getElementById('sa-next-btn').disabled = saIndex === saPool.length - 1;
+    }
+
+    document.getElementById('sa-textarea').addEventListener('input', (e) => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = e.target.value;
+      updateSaCounter();
+    });
+
+    document.getElementById('sa-clear-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = '';
+      document.getElementById('sa-textarea').value = '';
+      updateSaCounter();
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+    });
+
+    document.getElementById('sa-submit-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const raw = document.getElementById('sa-textarea').value.trim();
+      const fbEl = document.getElementById('sa-feedback');
+      const tipEl = document.getElementById('sa-revision-tip');
+
+      if (!raw) {
+        fbEl.classList.remove('hidden');
+        document.getElementById('sa-score-badge').textContent = 'Write an answer first';
+        document.getElementById('sa-score-badge').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800';
+        document.getElementById('sa-length-feedback').textContent = 'Try drafting your own 4–6 sentence answer in the box above before checking feedback and the model answer.';
+        document.getElementById('sa-concepts-list').innerHTML = '';
+        tipEl.textContent = 'Tip: Start with a direct topic sentence answering the question, then add 2–3 supporting points using Unit 10 key terms and a brief example if relevant.';
+        return;
+      }
+
+      saChecked.add(item.id);
+      try { localStorage.setItem('ftu_u10_sa_checked', JSON.stringify([...saChecked])); } catch (e) {}
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+
+      const lower = raw.toLowerCase();
+      const sCount = countSentences(raw);
+      const wCount = countWords(raw);
+
+      let matched = 0;
+      const missingLabels = [];
+      const chipsHtml = item.concepts.map(c => {
+        const hit = c.keywords.some(kw => lower.includes(kw));
+        if (hit) matched++;
+        else missingLabels.push(c.label);
+        return hit
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ${c.label}</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">✗ Missing: ${c.label}</span>`;
+      }).join('');
+
+      document.getElementById('sa-concepts-list').innerHTML = chipsHtml;
+
+      const scoreBadge = document.getElementById('sa-score-badge');
+      scoreBadge.textContent = `${matched}/${item.concepts.length} Key Ideas`;
+      scoreBadge.className = matched === item.concepts.length
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800';
+
+      let lenMsg = '';
+      if (sCount < 4) {
+        lenMsg = `Your answer currently has ${sCount} sentence(s) (${wCount} words) — shorter than the FTU 4–6 sentence target. Expand with explanation or an example from the slides.`;
+      } else if (sCount > 6) {
+        lenMsg = `Your answer has ${sCount} sentences (${wCount} words) — slightly over the 4–6 sentence target. Try tightening repetitive phrases so it stays crisp.`;
+      } else {
+        lenMsg = `Great length! Your answer has ${sCount} sentences (${wCount} words), right inside the 4–6 sentence FTU target.`;
+      }
+      document.getElementById('sa-length-feedback').textContent = lenMsg;
+
+      if (missingLabels.length > 0) {
+        tipEl.textContent = `Suggested revision: Try adding these missing idea(s) to make your answer complete — ${missingLabels.join('; ')}. Then compare with the model answer below.`;
+      } else if (sCount < 4) {
+        tipEl.textContent = 'Suggested revision: You hit the key concepts! Develop your points into 4–6 full sentences by adding a brief example or linking back to the business impact.';
+      } else {
+        tipEl.textContent = 'Strong draft! Compare your phrasing and key-term precision with the model answer below to polish your final exam response.';
+      }
+
+      fbEl.classList.remove('hidden');
+    });
+
+    document.getElementById('sa-show-model-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const box = document.getElementById('sa-model-box');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('sa-model-text').textContent = item.model;
+        const mSent = countSentences(item.model);
+        const mWords = countWords(item.model);
+        document.getElementById('sa-model-meta').textContent = `${mSent} sentences • ${mWords} words`;
+        box.classList.remove('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Hide Model Answer';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      }
+    });
+
+    document.getElementById('sa-prev-btn').addEventListener('click', () => {
+      if (saIndex > 0) { saIndex--; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-next-btn').addEventListener('click', () => {
+      if (saIndex < saPool.length - 1) { saIndex++; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-topic-filter').addEventListener('change', (e) => {
+      saFilter = e.target.value;
+      saPool = saFilter === 'stopcheck' ? SHORT_ANSWERS.filter(q => q.isStopCheck) : [...SHORT_ANSWERS];
+      saIndex = 0;
+      renderShortAnswer();
+    });
+
+    // Init
+    updateStats();
+    rebuildDeck();
+    renderGapFill();
+    renderGlossary();
+    renderShortAnswer();
+  </script>
+</body>
+</html>
